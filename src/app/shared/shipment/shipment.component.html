@@ -1,0 +1,75 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Szállítmányok listája</h2>
+    <div>
+      <button class="btn btn-secondary me-2" (click)="openAboutModal()">Névjegy</button>
+      <button class="btn btn-primary" (click)="openAddModal()">Új szállítmány</button>
+    </div>
+  </div>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Szállítmány ID</th>
+        <th>Feladás</th>
+        <th>Kézbesítés</th>
+        <th>Cím</th>
+        <th>Város</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of shipments">
+        <td>{{ s.id }}</td>
+        <td>{{ s.shipmentId }}</td>
+        <td>{{ s.sentDate || '-' }}</td>
+        <td>{{ s.endDate || '-' }}</td>
+        <td>{{ s.addressee }}</td>
+        <td>{{ s.targetCity || '-' }}</td>
+      </tr>
+      <tr *ngIf="shipments.length === 0">
+        <td colspan="6" class="text-center">Nincsenek szállítmányok</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Add Modal (simple Angular modal, Bootstrap-styled) -->
+<div class="modal-backdrop" *ngIf="showAddModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Új szállítmány hozzáadása</h5>
+        <button type="button" class="btn-close" (click)="closeAddModal()"></button>
+      </div>
+      <form #addForm="ngForm" (ngSubmit)="submitAdd(addForm)">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Szállítmány ID*</label>
+            <input name="shipmentId" class="form-control" required [(ngModel)]="newShipment.shipmentId" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Feladás dátuma</label>
+            <input name="sentDate" type="date" class="form-control" [(ngModel)]="newShipment.sentDate" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Kézbesítés dátuma</label>
+            <input name="endDate" type="date" class="form-control" [(ngModel)]="newShipment.endDate" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Cím*</label>
+            <input name="addressee" class="form-control" required [(ngModel)]="newShipment.addressee" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Város</label>
+            <input name="targetCity" class="form-control" [(ngModel)]="newShipment.targetCity" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeAddModal()">Mégse</button>
+          <button type="submit" class="btn btn-primary" [disabled]="addForm.invalid">Mentés</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
